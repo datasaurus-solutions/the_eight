@@ -15,16 +15,18 @@ export default function VideoSection({ registered, videoUrl }: Props) {
     const root = sectionRef.current;
     if (!root) return;
 
+    const markIn = (el: Element) => el.classList.add("in");
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in");
+            markIn(entry.target);
             io.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     root.querySelectorAll(".rv").forEach((el, i) => {
@@ -33,9 +35,15 @@ export default function VideoSection({ registered, videoUrl }: Props) {
     });
 
     return () => io.disconnect();
-  }, []);
+  }, [registered, videoUrl]);
 
+  // After login, force-reveal the section and reload the video element.
   useEffect(() => {
+    const root = sectionRef.current;
+    if (root && registered) {
+      root.querySelectorAll(".rv").forEach((el) => el.classList.add("in"));
+    }
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -47,6 +55,8 @@ export default function VideoSection({ registered, videoUrl }: Props) {
       video.addEventListener("play", blockPlay);
       return () => video.removeEventListener("play", blockPlay);
     }
+
+    video.load();
   }, [registered, videoUrl]);
 
   const hasVideo = Boolean(videoUrl);
@@ -69,13 +79,13 @@ export default function VideoSection({ registered, videoUrl }: Props) {
             key={`${videoUrl}-${registered ? "open" : "locked"}`}
             controls={registered}
             playsInline
-            preload="metadata"
+            preload={registered ? "auto" : "metadata"}
             src={videoUrl!}
             controlsList="nodownload"
           />
         )}
         {(empty || locked) && (
-          <div className="soon" style={{ display: "flex" }}>
+          <div className="soon">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <path d="M10 8.5l6 3.5-6 3.5z" />

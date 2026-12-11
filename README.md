@@ -49,7 +49,12 @@ ADMIN_PASSWORD=your-strong-password
 ADMIN_SESSION_SECRET=any-long-random-string-at-least-32-chars
 NEXT_PUBLIC_EVENT_DATE=2027-03-20T18:00:00
 NEXT_PUBLIC_VENUE=Venue name, City
+NEXT_PUBLIC_SITE_URL=https://www.theei8ht.org
+RESEND_API_KEY=re_xxxxxxxx
+MAIL_FROM=THE EI8HT <info@theei8ht.org>
 ```
+
+Welcome emails use [Resend](https://resend.com) (Microsoft 365 SMTP AUTH is often disabled on GoDaddy tenants). Verify `theei8ht.org` in Resend Domains, then send as `info@theei8ht.org`.
 
 ---
 

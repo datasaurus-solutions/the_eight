@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { validateRegistration } from "@/lib/auth";
+import { sendWelcomeEmail } from "@/lib/email";
 import { hashPassword } from "@/lib/password";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -75,6 +76,12 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    // Welcome email is best-effort — registration still succeeds if SMTP fails.
+    await sendWelcomeEmail({
+      firstName: data.first_name,
+      email: data.email,
+    });
 
     // Do not set session cookie here — user must log in to unlock the video.
     return NextResponse.json({

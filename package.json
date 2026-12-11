@@ -15,7 +15,8 @@
     "jose": "^6.2.19",
     "next": "^16.5.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "resend": "^6.43.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

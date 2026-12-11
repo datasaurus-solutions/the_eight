@@ -134,6 +134,12 @@ export default function HomeClient({
               setFirstName(name);
               setEmail(mail);
               setLoginNotice("");
+              // Unlock + reveal video without requiring a full page refresh
+              requestAnimationFrame(() => {
+                document
+                  .getElementById("video")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              });
             }}
             onNeedRegister={() => {
               setAuthView("register");
