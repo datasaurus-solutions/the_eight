@@ -7,21 +7,17 @@ export async function GET() {
   const video = await getPromoVideo();
 
   if (!video) {
-    return NextResponse.json({ ok: true, video: null, registered: Boolean(session) });
-  }
-
-  // Only registered users get a playable URL
-  if (!session) {
     return NextResponse.json({
       ok: true,
-      registered: false,
-      video: { available: true, locked: true },
+      video: null,
+      registered: Boolean(session),
     });
   }
 
+  // Video is public — available to every visitor.
   return NextResponse.json({
     ok: true,
-    registered: true,
+    registered: Boolean(session),
     video: {
       available: true,
       locked: false,

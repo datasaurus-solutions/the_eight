@@ -31,7 +31,7 @@ export default function UsersTable({ users: initialUsers }: Props) {
   async function deleteUser(user: User) {
     if (
       !confirm(
-        `Delete ${user.first_name} ${user.last_name}? They will need to register again to unlock the video.`
+        `Delete ${user.first_name} ${user.last_name}? They will need to register again.`
       )
     ) {
       return;

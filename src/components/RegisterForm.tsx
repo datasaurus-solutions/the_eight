@@ -95,8 +95,7 @@ export default function RegisterForm({ onRegistered, onNeedLogin }: Props) {
       <div className="head">
         <h2>Register for the event</h2>
         <p className="sub">
-          Create your account, then log in to unlock the video and reserve your
-          place.
+          Create your account, then log in to reserve your place at the event.
         </p>
       </div>
       <form onSubmit={onSubmit} noValidate>

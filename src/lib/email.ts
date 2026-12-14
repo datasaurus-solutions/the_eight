@@ -62,7 +62,7 @@ function buildWelcomeEmail(input: {
     `Date: ${input.eventDateLabel}`,
     `Venue: ${input.venue}`,
     "",
-    `Log in on the site to unlock the promo video: ${input.siteUrl}`,
+    `Visit the site anytime: ${input.siteUrl}`,
     "",
     "We look forward to seeing you.",
     "",
@@ -89,7 +89,7 @@ function buildWelcomeEmail(input: {
             </tr>
             <tr>
               <td style="padding:14px 28px 0;font-size:15px;line-height:1.7;color:#c8c8d0;">
-                Thank you for registering. Your place is reserved — log in on the website with this email and your password to unlock the promo video.
+                Thank you for registering. Your place is reserved — log in on the website with this email and your password anytime.
               </td>
             </tr>
             <tr>

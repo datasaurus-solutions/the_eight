@@ -13,8 +13,8 @@ export default function RegisteredCard({ firstName, email }: Props) {
         </svg>
         <h3>Welcome back, {firstName}.</h3>
         <p>
-          You’re signed in as {email}. Scroll down and play the video — you’re
-          all set on this device.
+          You’re signed in as {email}. Your place is reserved — you’re all set
+          on this device.
         </p>
       </div>
     </div>

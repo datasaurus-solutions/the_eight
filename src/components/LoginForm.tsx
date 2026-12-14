@@ -72,8 +72,7 @@ export default function LoginForm({
       <div className="head">
         <h2>Log in</h2>
         <p className="sub">
-          {notice ||
-            "Use your email and password to unlock the video and continue."}
+          {notice || "Use your email and password to continue."}
         </p>
       </div>
       <form onSubmit={onSubmit} noValidate>

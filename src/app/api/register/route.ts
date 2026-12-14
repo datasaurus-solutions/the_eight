@@ -83,7 +83,7 @@ export async function POST(request: Request) {
       email: data.email,
     });
 
-    // Do not set session cookie here — user must log in to unlock the video.
+    // Do not set session cookie here — user must log in after register.
     return NextResponse.json({
       ok: true,
       firstName: data.first_name,

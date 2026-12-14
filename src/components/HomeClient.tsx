@@ -75,11 +75,10 @@ export default function HomeClient({
   return (
     <>
       <Background />
-      <SiteNav showRegisterCta={!loggedIn} />
+      <SiteNav />
 
       <header className="hero" id="top">
         <div>
-          <div className="eyebrow">Registrations now open</div>
           <h1 className="hero-title">
             <span className="l">
               <span>Build</span>
@@ -134,12 +133,6 @@ export default function HomeClient({
               setFirstName(name);
               setEmail(mail);
               setLoginNotice("");
-              // Unlock + reveal video without requiring a full page refresh
-              requestAnimationFrame(() => {
-                document
-                  .getElementById("video")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
-              });
             }}
             onNeedRegister={() => {
               setAuthView("register");
@@ -152,7 +145,7 @@ export default function HomeClient({
               setFirstName(name);
               setEmail(mail);
               showLogin(
-                `Thank you, ${name}. You’re registered with ${mail}. Log in with your password to unlock the video.`,
+                `Thank you, ${name}. You’re registered with ${mail}. Log in with your password to continue.`,
                 mail
               );
             }}
@@ -166,11 +159,10 @@ export default function HomeClient({
         )}
       </header>
 
-      <VideoSection registered={loggedIn} videoUrl={videoUrl} />
+      <VideoSection videoUrl={videoUrl} />
 
       <footer className="site-footer">
         <span>© {year} THE EI8HT</span>
-        <span>Men at work to build a prosperous community</span>
       </footer>
     </>
   );
