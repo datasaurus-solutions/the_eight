@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { validateRegistration } from "@/lib/auth";
 import { sendWelcomeEmail } from "@/lib/email";
+import {
+  getEmailDomain,
+  verifyEmailDomainMx,
+} from "@/lib/emailValidation";
 import { hashPassword } from "@/lib/password";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -26,6 +30,14 @@ export async function POST(request: Request) {
     }
 
     const { firstName, lastName, email, phone, password } = result.data;
+
+    const mx = await verifyEmailDomainMx(getEmailDomain(email));
+    if (!mx.ok) {
+      return NextResponse.json(
+        { ok: false, error: mx.error || "Invalid email domain." },
+        { status: 400 }
+      );
+    }
     const supabase = createServiceClient();
 
     const { data: existing } = await supabase

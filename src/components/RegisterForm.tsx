@@ -1,6 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import {
+  emailValidationMessage,
+  isValidEmail,
+} from "@/lib/emailValidation";
 
 type Props = {
   onRegistered: (info: { firstName: string; email: string }) => void;
@@ -10,19 +14,25 @@ type Props = {
 const rules = {
   first: (v: string) => v.trim().length > 1,
   last: (v: string) => v.trim().length > 1,
-  email: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  email: (v: string) => isValidEmail(v),
   phone: (v: string) => /^\+?[0-9]{7,15}$/.test(v.trim()),
   password: (v: string) => v.length >= 8,
 };
 
 export default function RegisterForm({ onRegistered, onNeedLogin }: Props) {
   const [bad, setBad] = useState<Record<string, boolean>>({});
+  const [emailErr, setEmailErr] = useState(
+    "Use a valid email with a real domain (e.g. name@gmail.com)."
+  );
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
   function check(id: keyof typeof rules, value: string) {
     const ok = rules[id](value);
     setBad((prev) => ({ ...prev, [id]: !ok }));
+    if (id === "email" && !ok) {
+      setEmailErr(emailValidationMessage(value));
+    }
     return ok;
   }
 
@@ -133,7 +143,7 @@ export default function RegisterForm({ onRegistered, onNeedLogin }: Props) {
             onBlur={(e) => check("email", e.target.value)}
           />
           <label htmlFor="email">Email address</label>
-          <div className="err">Please enter a valid email.</div>
+          <div className="err">{emailErr}</div>
         </div>
         <div className={`f${bad.phone ? " bad" : ""}`}>
           <input

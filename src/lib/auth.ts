@@ -6,6 +6,7 @@ import {
   REGISTRATION_COOKIE,
   REGISTRATION_COOKIE_MAX_AGE,
 } from "./config";
+import { emailValidationMessage, isValidEmail } from "./emailValidation";
 
 export type RegistrationSession = {
   id: string;
@@ -171,8 +172,8 @@ export function validateRegistration(input: {
   if (lastName.length < 2) {
     return { ok: false as const, error: "Please enter your last name." };
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return { ok: false as const, error: "Please enter a valid email." };
+  if (!isValidEmail(email)) {
+    return { ok: false as const, error: emailValidationMessage(email) };
   }
   if (!/^\+?[0-9]{7,15}$/.test(phone)) {
     return {
@@ -207,8 +208,8 @@ export function validateLogin(input: { email?: string; password?: string }) {
   const email = String(input.email || "").trim().toLowerCase();
   const password = String(input.password || "");
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return { ok: false as const, error: "Please enter a valid email." };
+  if (!isValidEmail(email)) {
+    return { ok: false as const, error: emailValidationMessage(email) };
   }
   if (!password) {
     return { ok: false as const, error: "Please enter your password." };

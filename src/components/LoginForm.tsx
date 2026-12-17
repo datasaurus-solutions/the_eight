@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { isValidEmail } from "@/lib/emailValidation";
 
 type Props = {
   initialEmail?: string;
@@ -20,7 +21,7 @@ export default function LoginForm({
   const [loading, setLoading] = useState(false);
 
   function checkEmail(value: string) {
-    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    const ok = isValidEmail(value);
     setBad((prev) => ({ ...prev, email: !ok }));
     return ok;
   }
@@ -87,7 +88,9 @@ export default function LoginForm({
             onBlur={(e) => checkEmail(e.target.value)}
           />
           <label htmlFor="login-email">Email address</label>
-          <div className="err">Please enter a valid email.</div>
+          <div className="err">
+            Use a valid email with a real domain (e.g. name@gmail.com).
+          </div>
         </div>
         <div className={`f${bad.password ? " bad" : ""}`}>
           <input
